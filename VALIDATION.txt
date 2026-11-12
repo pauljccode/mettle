@@ -1,0 +1,24 @@
+Mettle Verify: Ruby 4.0.9 qualification, 2026-11-12
+
+Product commit: 9e56b6aabf25352832c24cd2bdf5eeba81ff0249
+Upstream base: 4dd76aed028fff0a214564cb4c389947b71a194b
+Product change: replace the Verify matrix entry 3.5.0-preview1 with 4.0.9.
+
+All eight matrix jobs passed: Ruby 3.2.11, 3.3.13, 3.4.12 and 4.0.9 on
+Ubuntu 26.04 x64 and macOS 26 ARM64. Each ran 65 examples with zero failures.
+verify-results.txt contains the runner, Ruby and RSpec output from each job.
+Local macOS ARM64 testing with Ruby 4.0.9 also passed all 65 examples.
+
+Commands: bundle install; bundle exec rspec
+Run from a checkout named mettle: an existing test assumes that basename.
+
+CI ran in a private repository at dd774fab436fb5a68384350e52e5016b0a3bba1b
+(run 43273109563). Validation-only changes granted checkout read access,
+used the mettle checkout directory, selected the test branch's push trigger,
+and omitted the separate native acceptance workflow. The Verify matrix,
+test commands and job budget were retained. Files outside .github/workflows
+are identical to the product commit. These results test the Ruby gem suite,
+not native Mettle builds or Framework acceptance.
+
+Actionlint 1.7.12 reports the same existing actions/checkout@v3 warning on
+base and candidate; the hosted checkout steps completed successfully.
